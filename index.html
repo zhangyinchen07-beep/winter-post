@@ -1567,7 +1567,7 @@ img,canvas,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     </div>
     <div class="panel">
       <h2 id="panelTitle">写给谁呢？</h2>
-      <p class="tip">填好姓名和祝福，左边会实时预览。写完点开贺卡看立体展开，再下载成图片或 PDF 发给对方。</p>
+      <p class="tip">填好姓名和祝福，左边会实时预览。写完点开贺卡看立体展开；下载「动态贺卡」是一个能打开拆信、放烟花的互动文件，也可以下载图片或 PDF。</p>
       <label for="to">收件人姓名</label>
       <input id="to" type="text" maxlength="16" placeholder="亲爱的朋友" autocomplete="off">
       <label for="msg" id="msgLabel">祝福语</label>
@@ -1608,6 +1608,8 @@ img,canvas,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
       <div class="actions">
         <button class="btn primary" id="openBtn">预览立体贺卡</button>
         <button class="btn primary" id="sealBtn" style="background:linear-gradient(180deg,#c93b2e,#8e1f2f);color:#ffe9c9;box-shadow:0 12px 26px rgba(180,50,35,.4)">装入信封 · 盖火漆印</button>
+        <button class="btn primary" id="dynBtn" style="background:linear-gradient(180deg,#2e7d5b,#17402e);color:#ffe9c9;box-shadow:0 12px 26px rgba(23,64,46,.45)">下载HTML动态贺卡</button>
+        <p style="grid-column:1/-1;margin:-4px 2px 0;font-size:13px;line-height:1.65;color:#96703f">HTML 动态贺卡：下载得到一个 .html 文件，发给对方打开就能亲手拆封、看立体建筑升起、放烟花，还能听语音——不是一张静态图片。</p>
         <button class="btn ghost" id="pngBtn">下载 PNG 图片</button>
         <button class="btn ghost" id="pdfBtn">下载 PDF</button>
         <button class="btn line" id="copyBtn" style="grid-column:1/-1">复制祝福文本</button>
@@ -1682,6 +1684,7 @@ img,canvas,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
         <button class="btn primary" id="copyLinkBtn" style="grid-column:auto">复制专属链接</button>
         <button class="btn ghost" id="recvPreviewBtn">以收信人视角打开</button>
         <button class="btn ghost" id="nativeShareBtn">分享给朋友</button>
+        <button class="btn ghost" id="dynBtn2">下载HTML动态贺卡</button>
       </div>
     </div>
   </section>
@@ -1772,7 +1775,7 @@ img,canvas,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     </div>
     <div class="bookbtns">
       <button class="btn ghost" id="flipBtn">翻到祝福页</button>
-      <button class="btn primary" id="dlBtn" style="grid-column:auto">下载这张贺卡</button>
+      <button class="btn primary" id="dlBtn" style="grid-column:auto">下载HTML动态贺卡</button>
     </div>
   </div>
 </div>
@@ -3490,9 +3493,628 @@ function dlPDF(){
  saveBlob(new Blob(parts,{type:"application/pdf"}),"跨年贺卡-"+state.city.name+"-2027.pdf");
  toast("PDF 已下载，可以单独发给对方");
 }
+/* ---------- dynamic card: downloadable standalone HTML ---------- */
+function dynLayerURL(layer,type){
+ var cv=document.createElement("canvas");cv.width=960;cv.height=744;
+ drawScene(cv,state.city,layer);
+ return type==="jpg"?cv.toDataURL("image/jpeg",.86):cv.toDataURL("image/png");
+}
+function dynPhotoURL(){
+ var img=window.__userPhoto;
+ if(!img||!img.complete||!img.naturalWidth)return "";
+ var sc=Math.min(1,1000/Math.max(img.naturalWidth,img.naturalHeight));
+ var cv=document.createElement("canvas");
+ cv.width=Math.max(1,Math.round(img.naturalWidth*sc));
+ cv.height=Math.max(1,Math.round(img.naturalHeight*sc));
+ cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+ try{return cv.toDataURL("image/jpeg",.85)}catch(e){return ""}
+}
+function dynCardHTML(data){
+ var json=JSON.stringify(data).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+ return `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>冬日来信 · 2027 跨年贺卡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Noto Serif SC","Songti SC","STSong",serif;color:#fff3df;overflow-x:hidden;
+ background:radial-gradient(820px 520px at 50% -90px,rgba(255,176,71,.34),transparent 62%),
+ linear-gradient(180deg,#101736 0%,#241a3d 52%,#160d22 100%);
+ min-height:100dvh;padding:18px 14px calc(26px + env(safe-area-inset-bottom,0px))}
+#backdrop{position:fixed;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:.34;
+ filter:blur(16px) brightness(.72) saturate(1.1);z-index:0;pointer-events:none}
+#snowBg{position:fixed;inset:0;z-index:1;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:860px;margin:0 auto;text-align:center}
+.eyebrow{margin:6px 0 0;font-size:11px;letter-spacing:.52em;text-indent:.52em;color:rgba(247,220,175,.8)}
+h1{margin:8px 0 2px;font-family:"Ma Shan Zheng","STKaiti","KaiTi",cursive;font-weight:400;
+ font-size:clamp(36px,8vw,56px);letter-spacing:.1em;color:#f7e3ba;text-shadow:0 3px 10px rgba(0,0,0,.7)}
+.sub{margin:0;color:rgba(250,230,196,.88);font-size:14px}
+.guide{margin:20px auto 4px;font-size:16.5px;font-weight:700;color:#ffd9a0;min-height:26px;
+ text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.dots{display:flex;gap:8px;justify-content:center;margin:8px 0 14px}
+.dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,220,170,.3)}
+.dots i.now{background:#e9bc55;box-shadow:0 0 12px rgba(233,188,85,.95)}
+.dots i.done{background:#ff7a5a}
+.env-stage{position:relative;width:min(430px,90vw);margin:0 auto;perspective:1200px;touch-action:pan-y}
+.envelope{position:relative;width:100%;aspect-ratio:4/4.9;border-radius:12px;overflow:hidden;cursor:pointer;
+ background:linear-gradient(160deg,#1e4d3a,#123626 60%,#0c2a1d);
+ box-shadow:0 34px 64px rgba(0,0,0,.62),inset 0 0 0 2px rgba(232,197,110,.4),
+ inset 0 0 0 8px rgba(0,0,0,.14),inset 0 0 0 9px rgba(232,197,110,.28)}
+.envelope:before{content:"";position:absolute;inset:0;
+ background:linear-gradient(115deg,transparent 49.6%,rgba(0,0,0,.3) 50%,transparent 50.4%),
+ linear-gradient(-115deg,transparent 49.6%,rgba(0,0,0,.3) 50%,transparent 50.4%)}
+.flap{position:absolute;left:0;right:0;top:0;height:47%;z-index:3;transform-origin:50% 0;
+ transition:transform 1s cubic-bezier(.3,.8,.3,1);
+ background:linear-gradient(180deg,#28684d,#17402e);
+ clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.envelope.open .flap{transform:rotateX(178deg)}
+.tear{position:absolute;left:4%;right:4%;top:8.5%;height:34px;z-index:6;display:flex;align-items:center;
+ border-top:3px dashed rgba(255,233,187,.9);color:#ffe9bb;font-size:13px;letter-spacing:.16em;
+ background:linear-gradient(90deg,rgba(255,220,170,.4) var(--tear,0%),transparent var(--tear,0%));
+ text-shadow:0 1px 6px rgba(0,0,0,.65);pointer-events:none;transition:opacity .4s}
+.stamp{position:absolute;right:16px;top:14px;width:76px;z-index:2;background:#fff8ea;padding:4px;
+ border-radius:3px;transform:rotate(3deg);box-shadow:0 6px 14px rgba(0,0,0,.42)}
+.stamp img{width:100%;display:block}
+.postmark{position:absolute;right:104px;top:24px;width:62px;height:62px;z-index:2;
+ border:2px solid rgba(247,231,195,.55);border-radius:50%;color:rgba(247,231,195,.78);
+ display:grid;place-items:center;font-size:10.5px;letter-spacing:.18em;transform:rotate(-12deg);text-align:center}
+.env-to{position:absolute;left:0;right:0;top:57%;z-index:2;text-align:center;color:#f7e7c3;
+ font-family:"Ma Shan Zheng","STKaiti",cursive;font-size:clamp(26px,6.4vw,36px);letter-spacing:.1em}
+.env-winter{position:absolute;left:0;right:0;top:calc(57% + 52px);z-index:2;text-align:center;
+ font-size:10.5px;letter-spacing:.5em;text-indent:.5em;color:rgba(233,197,110,.75)}
+.env-from{position:absolute;left:18px;bottom:16px;z-index:2;color:#cfe3d4;font-size:13.5px;letter-spacing:.14em}
+.env-sign{position:absolute;right:20px;bottom:12px;z-index:2;pointer-events:none;
+ font-family:"Zhi Mang Xing","Ma Shan Zheng",cursive;font-size:22px;color:rgba(233,197,110,.8);
+ transform:rotate(-6deg) skewX(-8deg)}
+.wax{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-4deg);z-index:5;
+ width:88px;height:88px;border:0;cursor:pointer;
+ background:radial-gradient(circle at 35% 30%,#e0584a,#a8231a 62%,#7d140e);
+ border-radius:47% 53% 51% 49%/52% 47% 53% 48%;display:grid;place-items:center;
+ color:#f2cf7e;font-size:34px;font-family:"Ma Shan Zheng",cursive;
+ box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 2px 6px rgba(255,255,255,.35);transition:all .45s ease}
+.wax.pulse{animation:waxPulse .95s ease-in-out infinite alternate}
+@keyframes waxPulse{from{box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 0 0 rgba(255,150,90,0)}
+ to{box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 0 15px rgba(255,150,90,.35)}}
+.wax.broken{opacity:.22;transform:translate(-50%,-50%) rotate(26deg) scale(.8)}
+.shard{position:absolute;width:14px;height:12px;background:#c93b2e;z-index:7;pointer-events:none;
+ clip-path:polygon(50% 0,100% 78%,18% 100%,0 34%);animation:shardFly .9s ease-out both}
+@keyframes shardFly{to{transform:translate(var(--sx),var(--sy)) rotate(260deg);opacity:0}}
+.pull{position:absolute;left:50%;top:9%;width:60%;aspect-ratio:3/4.15;z-index:8;opacity:0;
+ pointer-events:none;transform:translate(-50%,56%) scale(.92);transform-style:preserve-3d;
+ transition:transform .65s cubic-bezier(.3,.8,.3,1),opacity .35s ease}
+.pull.show{opacity:1;pointer-events:auto;cursor:pointer}
+.pull.out{transform:translate(-50%,-7%) scale(1.06)}
+.pull.flipped{transform:translate(-50%,-7%) scale(1.1) rotateY(-180deg)}
+.pc-face{position:absolute;inset:0;border-radius:12px;overflow:hidden;
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ box-shadow:0 28px 54px rgba(0,0,0,.58),inset 0 0 0 2px rgba(233,188,85,.85)}
+.pc-front img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+ background:linear-gradient(170deg,#7d1622,#4a0d14 72%);color:#ffe9bb}
+.pc-fu{width:62px;height:62px;background:#c92a1e;transform:rotate(45deg);display:grid;place-items:center;
+ border-radius:8px;box-shadow:inset 0 0 0 2px rgba(233,188,85,.9)}
+.pc-fu b{transform:rotate(-45deg);font-family:"Ma Shan Zheng",cursive;font-weight:400;font-size:35px;color:#f7d98a}
+.pc-city{font-family:"Ma Shan Zheng",cursive;font-size:42px;color:#f2cf7e;margin-top:14px;line-height:1.1}
+.pc-year{font-size:32px;font-weight:900;letter-spacing:.22em;color:#e9bc55}
+.pc-hint{font-size:13px;letter-spacing:.24em;opacity:.92}
+.main-btn{margin-top:22px;border:0;border-radius:999px;padding:14px 38px;cursor:pointer;
+ background:linear-gradient(180deg,#ffb347,#ff7a3d);color:#4a1e00;font:inherit;font-weight:900;font-size:17px;
+ box-shadow:0 14px 30px rgba(255,130,50,.42);transition:transform .15s ease,opacity .2s}
+.main-btn:active{transform:scale(.96)}
+.main-btn:disabled{opacity:.5;cursor:default}
+.book{display:none;margin-top:16px;text-align:left}
+.book.on{display:block;animation:bookIn .7s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes bookIn{from{opacity:0;transform:rotateY(38deg) scale(.94)}to{opacity:1;transform:none}}
+.spread{display:grid;grid-template-columns:1fr;border-radius:14px;overflow:hidden;position:relative;
+ background:linear-gradient(180deg,#fff6e2,#f0dcba);
+ box-shadow:0 34px 70px rgba(0,0,0,.66),0 0 0 1.5px rgba(217,168,63,.65)}
+.spread:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;z-index:9;
+ transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(90,50,15,.26),transparent);pointer-events:none}
+@media(min-width:760px){.spread{grid-template-columns:.82fr 1.18fr}.stage{min-height:430px}}
+.bless{padding:28px 24px 30px;text-align:center;color:#5a3410;
+ background:radial-gradient(420px 240px at 50% 0%,rgba(255,190,90,.42),transparent 65%),
+ linear-gradient(180deg,#fffaf0,#f6e6c6)}
+.bless .yr{font-size:14px;letter-spacing:.5em;text-indent:.5em;color:#c07a2a;font-weight:900}
+.bless h2{font-family:"Ma Shan Zheng","STKaiti",cursive;font-weight:400;
+ font-size:clamp(27px,5.6vw,36px);margin:13px 0 4px}
+.bless .msg{font-size:17.5px;line-height:1.95;white-space:pre-wrap;margin:16px auto;max-width:480px}
+.bless-photo{display:none;width:min(250px,72%);margin:8px auto 2px;border:5px solid #d9a83f;
+ box-shadow:0 14px 28px rgba(90,50,15,.35);transform:rotate(-1.6deg)}
+.bless-photo.on{display:block}
+.voice{display:none;margin:16px auto 2px}
+.voice.on{display:block}
+.voice button{border:1.5px solid rgba(160,110,50,.6);background:rgba(212,164,55,.16);color:#7a4a18;
+ border-radius:999px;padding:11px 24px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.voice audio{display:none;width:min(320px,86%);margin:10px auto 0}
+.voice audio.on{display:block}
+.bless .from{margin:24px 0 0;color:#96703f;font-size:15.5px}
+.seal{display:inline-grid;place-items:center;width:52px;height:52px;margin-top:16px;border-radius:10px;
+ background:#c93b2e;color:#fff;font-weight:900;font-size:14px;line-height:1.25;
+ transform:rotate(-5deg);box-shadow:0 8px 18px rgba(180,50,35,.4)}
+.sign{font-family:"Zhi Mang Xing","Ma Shan Zheng",cursive;font-size:40px;color:rgba(160,110,40,.85);
+ transform:rotate(-5deg) skewX(-8deg);margin-top:8px;line-height:1}
+.stage{position:relative;aspect-ratio:4/3.3;overflow:hidden;cursor:pointer;touch-action:manipulation;
+ background:radial-gradient(90% 70% at 50% 88%,#5a3350 0%,#2c2450 46%,#101736 100%);perspective:1100px}
+@media(min-width:760px){.stage{aspect-ratio:auto}}
+.layer{position:absolute;inset:-3%;transform-origin:50% 100%;will-change:transform}
+.layer img{width:100%;height:100%;object-fit:cover;display:block}
+.layer.mid,.layer.near{filter:drop-shadow(0 -9px 16px rgba(0,0,0,.38))}
+.book.on .layer.far{animation:rise 1.1s cubic-bezier(.2,.9,.3,1.15) both}
+.book.on .layer.mid{animation:rise 1.15s .45s cubic-bezier(.2,.9,.3,1.2) both}
+.book.on .layer.near{animation:rise 1.1s .95s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise{from{transform:rotateX(84deg) translateY(6%);opacity:.2}to{transform:rotateX(0) translateY(0);opacity:1}}
+#fx{position:absolute;inset:0;z-index:6;pointer-events:none}
+.stage-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:7;white-space:nowrap;
+ background:rgba(20,12,6,.66);color:#ffe6bb;padding:7px 16px;border-radius:999px;font-size:13px;pointer-events:none}
+.book-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.book-btns button{border:0;border-radius:14px;padding:13px 10px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer}
+.book-btns .ghost{background:rgba(255,248,234,.95);color:#6b3a10}
+.book-btns .primary{background:linear-gradient(180deg,#ffb347,#ff7a3d);color:#4a1e00}
+footer{margin-top:30px;color:rgba(240,211,166,.72);font-size:12.5px;letter-spacing:.2em}
+.author{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:3;
+ font-family:"Zhi Mang Xing","Ma Shan Zheng",cursive;font-size:19px;color:rgba(212,164,55,.85);
+ transform:rotate(-6deg);pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<img id="backdrop" alt="">
+<canvas id="snowBg" aria-hidden="true"></canvas>
+<main class="wrap">
+ <p class="eyebrow">WINTER POST · 冬日邮局</p>
+ <h1 id="title">你有一封冬日来信</h1>
+ <p class="sub" id="sub">亲手拆开它，看看里面藏了什么。</p>
+ <div id="envView">
+  <p class="guide" id="guide"></p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="env-stage" id="envStage">
+   <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="tear" id="tear"><span>✂ 沿虚线撕开</span></div>
+    <div class="stamp"><img id="stampImg" alt="贺卡邮票"></div>
+    <div class="postmark">冬日邮局<br>2027</div>
+    <div class="env-to" id="envTo"></div>
+    <div class="env-winter">HAPPY NEW YEAR</div>
+    <div class="env-from" id="envFrom"></div>
+    <div class="env-sign">宸</div>
+    <button class="wax" id="wax" type="button" aria-label="火漆印">福</button>
+   </div>
+   <div class="pull" id="pull">
+    <div class="pc-face pc-front"><img id="pullImg" alt="贺卡卡面"></div>
+    <div class="pc-face pc-back">
+     <div class="pc-fu"><b>福</b></div>
+     <div class="pc-city" id="pcCity"></div>
+     <div class="pc-year">2027</div>
+     <div class="pc-hint">新年快乐 · 建筑正在立起来</div>
+    </div>
+   </div>
+  </div>
+  <button class="main-btn" id="mainBtn" type="button">撕开封口</button>
+ </div>
+ <section class="book" id="book" aria-label="立体贺卡">
+  <div class="spread">
+   <div class="bless">
+    <div class="yr" id="blessYr">2 0 2 7</div>
+    <h2 id="blessTo"></h2>
+    <p class="msg" id="blessMsg"></p>
+    <img class="bless-photo" id="blessPhoto" alt="寄信人放进贺卡的照片">
+    <div class="voice" id="voiceBox">
+     <button type="button" id="voiceBtn">▶ 听听这段语音</button>
+     <audio id="voiceAudio" controls preload="metadata"></audio>
+    </div>
+    <p class="from" id="blessFrom"></p>
+    <div class="seal" id="blessSeal">正月<br>快乐</div>
+    <div class="sign">宸</div>
+   </div>
+   <div class="stage" id="stage">
+    <div class="layer far"><img id="layFar" alt="城市冬夜"></div>
+    <div class="layer mid"><img id="layMid" alt=""></div>
+    <div class="layer near"><img id="layNear" alt=""></div>
+    <canvas id="fx"></canvas>
+    <span class="stage-hint" id="stageHint">点画面放烟花 · 长按放 2027 烟花</span>
+   </div>
+  </div>
+  <div class="book-btns">
+   <button type="button" class="ghost" id="backBtn">回到信封</button>
+   <button type="button" class="primary" id="flipBtn">重新展开立体页</button>
+  </div>
+ </section>
+ <footer>愿你在新的一年里，灯火可亲，山海可平。</footer>
+</main>
+<div class="author">宸</div>
+<script>
+"use strict";
+var D=` + json + `;
+var $=function(id){return document.getElementById(id)};
+document.title="致"+D.to+" · "+D.cityName+" · 2027跨年贺卡";
+$("backdrop").src=D.far;$("stampImg").src=D.poster;$("pullImg").src=D.poster;
+$("layFar").src=D.far;$("layMid").src=D.mid;$("layNear").src=D.near;
+$("pcCity").textContent=D.cityName;
+if(D.photo){var bp=$("blessPhoto");bp.src=D.photo;bp.classList.add("on")}
+if(D.voice){$("voiceBox").classList.add("on");$("voiceAudio").src=D.voice}
+var step=0,phase=0,busy=false,fxOn=false;
+function theme(){return (D.mode==="xmas"||(D.mode==="dual"&&step===0))?"xmas":"newyear"}
+function unlockAt(){
+ if(D.mode==="dual")return step===0?new Date(2026,11,31,20,0,0):new Date(2027,0,1,0,0,0);
+ if(D.open==="xmas")return new Date(2026,11,31,20,0,0);
+ if(D.open==="newyear")return new Date(2027,0,1,0,0,0);
+ return new Date(0);
+}
+function waitText(){
+ var ms=unlockAt()-new Date();if(ms<=0)return "";
+ var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+ return (d?d+" 天 ":"")+h+" 小时 "+m+" 分 "+s+" 秒后才能拆开";
+}
+/* tiny synth: tear / crack / whoosh / chime */
+var actx=null;
+function sfx(kind){
+ try{
+  if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==="suspended")actx.resume();
+  var t=actx.currentTime;
+  if(kind==="chime"){
+   [880,1174.7,1568].forEach(function(f,i){
+    var o=actx.createOscillator(),g=actx.createGain();
+    o.type="sine";o.frequency.value=f;
+    g.gain.setValueAtTime(0,t+i*.13);
+    g.gain.linearRampToValueAtTime(.14,t+i*.13+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,t+i*.13+.9);
+    o.connect(g);g.connect(actx.destination);o.start(t+i*.13);o.stop(t+i*.13+1);
+   });return;
+  }
+  var len=actx.sampleRate*(kind==="tear"?.45:.22);
+  var buf=actx.createBuffer(1,len,actx.sampleRate),ch=buf.getChannelData(0);
+  for(var i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);
+  var src=actx.createBufferSource();src.buffer=buf;
+  var flt=actx.createBiquadFilter();
+  flt.type=kind==="crack"?"highpass":"bandpass";
+  flt.frequency.setValueAtTime(kind==="tear"?900:kind==="crack"?2400:500,t);
+  if(kind!=="crack")flt.frequency.exponentialRampToValueAtTime(kind==="tear"?2600:1800,t+.35);
+  var g2=actx.createGain();g2.gain.value=kind==="crack"?.5:.32;
+  src.connect(flt);flt.connect(g2);g2.connect(actx.destination);src.start();
+ }catch(e){}
+}
+var GUIDES=["第一步：按住信封向右滑，撕开封口","第二步：点一下红色火漆印，把它敲碎",
+ "第三步：按住贺卡向上拖，把它抽出来","第四步：左右滑动，亲手翻开贺卡"];
+var BTNS=["撕开封口","敲碎火漆","抽出贺卡","翻开贺卡"];
+function renderEnv(){
+ var th=theme(),wait=waitText();
+ $("title").textContent=D.mode==="dual"?(step===0?"第一封 · 元旦来信":"第二封 · 正月来信"):
+  (th==="xmas"?"你有一封元旦来信":"你有一封正月来信");
+ $("sub").textContent=D.cityName+" · "+(th==="xmas"?"元旦快乐":"正月快乐")+" · 2027";
+ $("envTo").textContent="致 "+D.to;
+ $("envFrom").textContent=D.from+" 寄";
+ if(wait){
+  $("guide").textContent="这封信还没到拆开的时候 · "+wait;
+  $("mainBtn").textContent="还没到时间";$("mainBtn").disabled=true;
+ }else{
+  $("guide").textContent=GUIDES[phase];
+  $("mainBtn").textContent=BTNS[phase];$("mainBtn").disabled=false;
+ }
+ $("tear").style.opacity=phase===0?"1":"0";
+ $("wax").classList.toggle("pulse",phase===1&&!wait);
+ var pull=$("pull");
+ pull.className="pull"+(phase>=2?" show":"")+(phase>=3?" out":"");
+ $("dots").querySelectorAll("i").forEach(function(d,i){
+  d.className=i<phase?"done":(i===phase?"now":"")});
+}
+function resetEnv(){
+ phase=0;busy=false;
+ $("envelope").classList.remove("open");
+ $("wax").classList.remove("broken");
+ $("tear").style.setProperty("--tear","0%");
+ $("book").classList.remove("on");fxOn=false;
+ $("envView").style.display="block";
+ renderEnv();
+}
+function shards(){
+ var stage=$("envStage"),r=$("wax").getBoundingClientRect(),sr=stage.getBoundingClientRect();
+ for(var i=0;i<9;i++){
+  var s=document.createElement("span");s.className="shard";
+  s.style.left=(r.left-sr.left+r.width/2)+"px";s.style.top=(r.top-sr.top+r.height/2)+"px";
+  s.style.setProperty("--sx",(Math.random()*180-90)+"px");
+  s.style.setProperty("--sy",(Math.random()*150-40)+"px");
+  stage.appendChild(s);(function(el){setTimeout(function(){el.remove()},950)})(s);
+ }
+}
+function advance(){
+ if(busy||waitText())return;
+ busy=true;
+ if(phase===0){
+  sfx("tear");$("tear").style.setProperty("--tear","100%");
+  setTimeout(function(){$("envelope").classList.add("open");phase=1;renderEnv();busy=false},420);
+ }else if(phase===1){
+  sfx("crack");$("wax").classList.add("broken");shards();
+  setTimeout(function(){phase=2;renderEnv();busy=false},480);
+ }else if(phase===2){
+  sfx("whoosh");phase=3;renderEnv();
+  setTimeout(function(){busy=false},520);
+ }else if(phase===3){
+  sfx("whoosh");$("pull").classList.add("flipped");
+  setTimeout(function(){showBook();busy=false},760);
+ }
+}
+$("mainBtn").addEventListener("click",advance);
+$("wax").addEventListener("click",function(e){e.stopPropagation();if(phase===1)advance()});
+$("pull").addEventListener("click",function(){if(phase===2||phase===3)advance()});
+var drag=null;
+$("envStage").addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY}});
+$("envStage").addEventListener("pointermove",function(e){
+ if(!drag||busy||waitText())return;
+ if(phase===0){
+  var p=Math.max(0,Math.min(100,(e.clientX-drag.x)/1.6));
+  $("tear").style.setProperty("--tear",p+"%");
+ }
+});
+$("envStage").addEventListener("pointerup",function(e){
+ if(!drag)return;
+ var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag=null;
+ if(busy||waitText())return;
+ if(Math.abs(dx)<10&&Math.abs(dy)<10)advance();
+ else if(phase===0&&dx>70)advance();
+ else if(phase===0)$("tear").style.setProperty("--tear","0%");
+ else if(phase===2&&dy<-55)advance();
+ else if(phase===3&&Math.abs(dx)>55)advance();
+});
+setInterval(function(){if($("envView").style.display!=="none"&&waitText())renderEnv();
+ else if($("envView").style.display!=="none"&&$("mainBtn").disabled)renderEnv()},1000);
+function fillBless(){
+ var th=theme();
+ $("blessYr").textContent=th==="xmas"?"HAPPY NEW YEAR":"2 0 2 7";
+ $("blessTo").textContent="致 "+D.to+(th==="xmas"?" · 元旦快乐":" · 正月快乐");
+ $("blessMsg").textContent=(step===1?(D.m2||D.m1):D.m1)||"新年快乐，2027 见！";
+ $("blessFrom").textContent="— "+D.from+" · "+D.cityName+" · 2027";
+ $("blessSeal").innerHTML=th==="xmas"?"元旦<br>快乐":"正月<br>快乐";
+ $("flipBtn").textContent=D.mode==="dual"?(step===0?"拆第二封 · 正月信":"回看第一封 · 元旦信"):"重新展开立体页";
+}
+function showBook(){
+ fillBless();
+ $("envView").style.display="none";
+ var book=$("book");book.classList.remove("on");void book.offsetWidth;book.classList.add("on");
+ window.scrollTo({top:0,behavior:"smooth"});
+ sfx("chime");startFx();
+}
+$("backBtn").addEventListener("click",resetEnv);
+$("flipBtn").addEventListener("click",function(){
+ if(D.mode==="dual"){step=step===0?1:0;resetEnv()}
+ else showBook();
+});
+$("voiceBtn").addEventListener("click",function(){
+ var a=$("voiceAudio"),btn=this;a.classList.add("on");
+ if(a.paused)a.play().then(function(){btn.textContent="❚❚ 正在播放 · 点按暂停"})
+  .catch(function(){btn.textContent="▶ 听听这段语音"});
+ else{a.pause();btn.textContent="▶ 听听这段语音"}
+});
+$("voiceAudio").addEventListener("ended",function(){$("voiceBtn").textContent="▶ 再听一遍这段语音"});
+/* snowfall behind everything */
+(function(){
+ var cv=$("snowBg"),c=cv.getContext("2d"),flakes=[];
+ function size(){cv.width=innerWidth;cv.height=innerHeight}
+ size();addEventListener("resize",size);
+ for(var i=0;i<110;i++)flakes.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,v:.012+Math.random()*.03,ph:Math.random()*7});
+ (function frame(now){
+  requestAnimationFrame(frame);
+  c.clearRect(0,0,cv.width,cv.height);c.fillStyle="#fff";
+  flakes.forEach(function(f){
+   f.y+=f.v/60;if(f.y>1.02){f.y=-.02;f.x=Math.random()}
+   c.globalAlpha=.28+f.r*.16;
+   c.beginPath();c.arc(f.x*cv.width+Math.sin(now/900+f.ph)*14,f.y*cv.height,f.r,0,7);c.fill();
+  });
+  c.globalAlpha=1;
+ })(0);
+})();
+/* fireworks + snow on the pop-up stage */
+var PAIRS=[["#ff2a4d","#ffb02e"],["#a64dff","#22d8ff"],["#ff4dd8","#ffd27a"],
+ ["#2eff8a","#ffb02e"],["#3d7bff","#ff9ab0"],["#ffb02e","#fff3d0"]];
+var S=null;
+function rocket(tx,ty,pair,big){
+ if(!S)return;
+ S.rockets.push({x:S.w/2+(Math.random()-.5)*S.w*.3,y:S.h*.99,tx:tx,ty:ty,
+  vy:-(300+Math.random()*70),pair:pair||PAIRS[Math.random()*PAIRS.length|0],big:!!big,trail:[]});
+}
+function burst(x,y,pair,big){
+ var n=big?230:170,speed=big?285:232;
+ for(var i=0;i<n;i++){
+  var a=Math.random()*Math.PI*2,core=i%4===0;
+  var sp=speed*(core?.34+Math.random()*.2:.8+Math.random()*.24);
+  S.parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0,
+   max:1.6+Math.random()*1.3,col:core?pair[1]:pair[0],size:core?4.2:3.3,trail:[],seed:Math.random()*100});
+ }
+ S.flashes.push({x:x,y:y,life:0,col:pair[1]});
+}
+function launch2027(){
+ if(!S||S.text.length)return;
+ var off=document.createElement("canvas");off.width=S.w;off.height=S.h;
+ var oc=off.getContext("2d");
+ oc.font=Math.round(S.h*.27)+"px 'Ma Shan Zheng',cursive";
+ oc.textAlign="center";oc.textBaseline="middle";
+ oc.fillText("2027",S.w/2,S.h*.3);
+ var data=oc.getImageData(0,0,S.w,S.h).data,stepPx=6;
+ for(var y=0;y<S.h;y+=stepPx)for(var x=0;x<S.w;x+=stepPx)
+  if(data[(y*S.w+x)*4+3]>120){
+   var a=Math.random()*Math.PI*2,sp=90+Math.random()*160;
+   S.text.push({x:S.w/2,y:S.h*.3,tx:x,ty:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
+    life:0,seed:Math.random()*100});
+  }
+ S.flashes.push({x:S.w/2,y:S.h*.3,life:0,col:"#ffd27a"});
+ $("stageHint").textContent="2027 · 新年快乐 · 点画面继续放烟花";
+}
+function startFx(){
+ var stage=$("stage"),cv=$("fx");
+ var w=Math.max(320,stage.clientWidth),h=Math.max(240,stage.clientHeight);
+ cv.width=w;cv.height=h;
+ var flakes=[];
+ for(var i=0;i<130;i++)flakes.push({x:Math.random()*w,y:Math.random()*h,
+  r:.8+Math.random()*2.3,v:14+Math.random()*30,ph:Math.random()*7});
+ S={cv:cv,c:cv.getContext("2d"),w:w,h:h,flakes:flakes,rockets:[],parts:[],
+  flashes:[],text:[],last:0,next:performance.now()+3600};
+ fxOn=true;
+ var cur=S;
+ setTimeout(function(){if(S===cur&&fxOn)rocket(w*.5,h*.3,["#ffb02e","#fff3d0"],true)},420);
+ setTimeout(function(){if(S===cur&&fxOn)launch2027()},1350);
+ setTimeout(function(){if(S===cur&&fxOn)rocket(w*.2,h*.24,null,false)},1950);
+ setTimeout(function(){if(S===cur&&fxOn)rocket(w*.8,h*.2,null,false)},2550);
+ requestAnimationFrame(function frame(now){
+  if(S!==cur||!fxOn)return;
+  requestAnimationFrame(frame);
+  var dt=Math.min(.05,(now-(cur.last||now))/1000);cur.last=now;
+  var c=cur.c;
+  c.clearRect(0,0,w,h);
+  if(now>cur.next){cur.next=now+1700+Math.random()*1600;
+   rocket(w*(.16+Math.random()*.68),h*(.14+Math.random()*.24),null,Math.random()<.3)}
+  c.save();c.globalCompositeOperation="lighter";c.lineCap="round";
+  cur.rockets=cur.rockets.filter(function(rk){
+   rk.trail.push([rk.x,rk.y]);if(rk.trail.length>20)rk.trail.shift();
+   rk.vy+=150*dt;rk.x+=(rk.tx-rk.x)*dt*1.7;rk.y+=rk.vy*dt;
+   for(var i=1;i<rk.trail.length;i++){
+    c.strokeStyle="rgba(255,205,130,"+(i/rk.trail.length*.75)+")";
+    c.lineWidth=3.8*i/rk.trail.length;
+    c.beginPath();c.moveTo(rk.trail[i-1][0],rk.trail[i-1][1]);
+    c.lineTo(rk.trail[i][0],rk.trail[i][1]);c.stroke();
+   }
+   var g=c.createRadialGradient(rk.x,rk.y,0,rk.x,rk.y,17);
+   g.addColorStop(0,"rgba(255,246,220,1)");g.addColorStop(1,"rgba(255,180,90,0)");
+   c.fillStyle=g;c.beginPath();c.arc(rk.x,rk.y,17,0,7);c.fill();
+   if(rk.y<=rk.ty||rk.vy>-40){burst(rk.x,Math.min(rk.y,rk.ty+30),rk.pair,rk.big);return false}
+   return true;
+  });
+  cur.flashes=cur.flashes.filter(function(f){
+   f.life+=dt;var t=f.life/.34;if(t>=1)return false;
+   var rad=18+t*128,g=c.createRadialGradient(f.x,f.y,0,f.x,f.y,rad);
+   g.addColorStop(0,"rgba(255,252,240,"+(.95*(1-t))+")");
+   g.addColorStop(.35,f.col);g.addColorStop(1,"rgba(255,255,255,0)");
+   c.globalAlpha=.72*(1-t);c.fillStyle=g;
+   c.beginPath();c.arc(f.x,f.y,rad,0,7);c.fill();c.globalAlpha=1;
+   return true;
+  });
+  cur.parts=cur.parts.filter(function(p){
+   p.life+=dt;if(p.life>p.max)return false;
+   var drag=Math.exp(-.92*dt);
+   p.vx*=drag;p.vy=p.vy*drag+80*dt;
+   p.trail.push([p.x,p.y]);if(p.trail.length>18)p.trail.shift();
+   p.x+=p.vx*dt;p.y+=p.vy*dt;
+   var lt=p.life/p.max,alpha=lt<.12?lt/.12:Math.pow(1-lt,1.35);
+   if(lt>.62)alpha*=Math.random()<.42?.18:1;
+   c.strokeStyle=p.col;
+   for(var i=1;i<p.trail.length;i++){
+    c.globalAlpha=alpha*(i/p.trail.length)*.95;
+    c.lineWidth=p.size*(i/p.trail.length)*1.15;
+    c.beginPath();c.moveTo(p.trail[i-1][0],p.trail[i-1][1]);
+    c.lineTo(p.trail[i][0],p.trail[i][1]);c.stroke();
+   }
+   c.globalAlpha=Math.min(1,alpha*1.25);c.fillStyle="#fff8ea";
+   c.beginPath();c.arc(p.x,p.y,p.size*.72,0,7);c.fill();c.globalAlpha=1;
+   return true;
+  });
+  cur.text=cur.text.filter(function(p){
+   p.life+=dt;var t=p.life;
+   if(t<1.05){var k=Math.min(1,t/1.05),e=1-Math.pow(1-k,3);
+    p.x+=(p.tx-p.x)*Math.min(1,dt*4.2)+p.vx*dt*(1-e);
+    p.y+=(p.ty-p.y)*Math.min(1,dt*4.2)+p.vy*dt*(1-e);
+   }else if(t<3.9){
+    p.x=p.tx+Math.sin(now/260+p.seed)*1.1;
+    p.y=p.ty+Math.cos(now/310+p.seed)*1.1;
+   }else{
+    p.vy=(p.vy||0)+46*dt;p.y+=p.vy*dt;
+    if(t>5.6)return false;
+   }
+   var tw=.72+.28*Math.sin(now/130+p.seed*7);
+   var fade=t>3.9?Math.max(0,1-(t-3.9)/1.7):Math.min(1,t*3);
+   c.globalAlpha=tw*fade;c.fillStyle="#ffd27a";
+   c.beginPath();c.arc(p.x,p.y,4.4,0,7);c.fill();
+   c.globalAlpha=tw*fade*.5;c.fillStyle="#fff3d0";
+   c.beginPath();c.arc(p.x,p.y,2.1,0,7);c.fill();c.globalAlpha=1;
+   return true;
+  });
+  c.restore();
+  c.fillStyle="#fff";
+  cur.flakes.forEach(function(f){
+   f.y+=f.v*dt;f.x+=Math.sin(now/760+f.ph)*.45;
+   if(f.y>h+4){f.y=-4;f.x=Math.random()*w}
+   c.globalAlpha=.34+f.r*.2;c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill();
+  });
+  c.globalAlpha=1;
+ });
+}
+(function(){
+ var stage=$("stage"),downAt=0,downXY=null,longTimer=null,longFired=false;
+ function pos(e){var r=stage.getBoundingClientRect();
+  return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
+ stage.addEventListener("pointermove",function(e){
+  var p=pos(e),nx=(p.x-.5)*2,ny=(p.y-.5)*2;
+  [["layFar",7],["layMid",13],["layNear",21]].forEach(function(pair){
+   var img=$(pair[0]);if(img)img.style.transform=
+    "translate3d("+(-nx*pair[1])+"px,"+(-ny*pair[1]*.55)+"px,0)";
+  });
+ });
+ stage.addEventListener("pointerdown",function(e){
+  downAt=performance.now();downXY=pos(e);longFired=false;
+  clearTimeout(longTimer);
+  longTimer=setTimeout(function(){longFired=true;launch2027()},680);
+ });
+ function endTap(e){
+  clearTimeout(longTimer);
+  if(longFired||!downXY)return;
+  var p=pos(e);
+  if(Math.hypot(p.x-downXY.x,p.y-downXY.y)<.045&&performance.now()-downAt<560&&S)
+   rocket(S.w*Math.max(.08,Math.min(.92,p.x)),S.h*Math.max(.1,Math.min(.55,p.y)),null,Math.random()<.35);
+  downXY=null;
+ }
+ stage.addEventListener("pointerup",endTap);
+ stage.addEventListener("pointercancel",function(){clearTimeout(longTimer);downXY=null});
+})();
+resetEnv();
+<\/script>
+</body>
+</html>`;
+}
+function dlDynamic(btn){
+ var label=btn?btn.textContent:"";
+ if(btn){btn.disabled=true;btn.textContent="正在做HTML动态贺卡…"}
+ function restore(){if(btn){btn.disabled=false;btn.textContent=label}}
+ var im=cityPhoto(state.city.id);
+ function build(){
+  try{
+   var voice=window.__voiceDataUrl||"";
+   var voiceDropped=false;
+   if(voice.length>8000000){voice="";voiceDropped=true}
+   var data={
+    v:1,mode:state.mode,open:state.open,city:state.city.id,cityName:state.city.name,
+    to:$("to").value.trim()||"亲爱的朋友",
+    from:$("from").value.trim()||"朋友",
+    m1:$("msg").value.trim()||PRESETS[0],
+    m2:$("msg2").value.trim(),
+    photo:dynPhotoURL(),voice:voice,
+    far:dynLayerURL(0,"jpg"),mid:dynLayerURL(1,"png"),near:dynLayerURL(2,"png"),
+    poster:posterCanvas().toDataURL("image/jpeg",.88)
+   };
+   var html=dynCardHTML(data);
+   saveBlob(new Blob([html],{type:"text/html;charset=utf-8"}),
+    "HTML动态贺卡-"+state.city.name+"-2027.html");
+   toast(voiceDropped?"HTML动态贺卡已下载（语音太长没带上，打开文件就能拆信互动）":
+    "HTML动态贺卡已下载，把这个 .html 文件发给 TA，打开就能拆信互动");
+  }catch(e){
+   toast("HTML动态贺卡没做成，再点一次试试");
+  }
+  restore();
+ }
+ if(im&&!(im.complete&&im.naturalWidth)){
+  var done=false,fin=function(){if(!done){done=true;build()}};
+  im.addEventListener("load",fin);im.addEventListener("error",fin);
+  setTimeout(fin,3500);
+ }else build();
+}
 $("pngBtn").addEventListener("click",dlPNG);
 $("pdfBtn").addEventListener("click",dlPDF);
-$("dlBtn").addEventListener("click",dlPNG);
+$("dlBtn").addEventListener("click",function(){dlDynamic(this)});
+$("dynBtn").addEventListener("click",function(){dlDynamic(this)});
+var dynBtn2=$("dynBtn2");if(dynBtn2)dynBtn2.addEventListener("click",function(){dlDynamic(this)});
 $("copyBtn").addEventListener("click",function(){
  var to=$("to").value.trim()||"亲爱的朋友";
  var text="致 "+to+"：\n"+($("msg").value.trim()||PRESETS[0])+"\n— "+($("from").value.trim()||"朋友")+" · 2027 跨年快乐（"+state.city.name+"贺卡）";
