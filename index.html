@@ -1698,6 +1698,72 @@ img,canvas,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .pc-fu b{font-size:27px}
 .pc-city{font-size:26px;margin-top:2px}
 .pc-year{font-size:24px}
+
+/* ===== paper you can actually see: baked-alpha fiber strokes (normal blend),
+   coarse matte grain, dye mottling, hard light falloff, thick paper edge.
+   The previous soft-light turbulence disappeared on dark dye. ===== */
+:root{--fiberlines:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27380%27%20height%3D%27380%27%3E%3Cg%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M304%20371l2%201M307%205l-2%200M245%20148l1%202M187%20291l-0%202M262%20107l2%201M190%20235l-1%201M285%2027l-0%202M112%2022l-0%202M46%20268l0%202M156%20163l1%202M195%204l-1%202M295%20324l-0%202M336%20165l1%202M269%20341l1%202M252%20250l2%201M6%20205l-2%200M32%20325l0%202M220%20233l0%202M217%20237l1%202M46%20372l-1%202M157%20287l1%202M241%2099l2%201M215%20308l-2%200M320%20219l-2%201M361%2032l-0%202M338%20287l2%200M284%2086l-2%201M22%2038l-1%202M216%20275l2%201M338%20171l1%202M176%2092l0%202M323%201l-1%202M377%209l-1%202M203%20241l1%202M364%20376l2%201M145%2087l1%202M21%20238l0%202M235%20335l1%201M113%20227l-1%202M18%20332l-2%200M359%20140l-2%200M235%20177l-1%202M11%20185l-1%202M298%20185l-1%202M180%20321l2%201M17%2030l-2%201M321%2027l-2%200M233%20135l2%200M130%20285l2%201M195%20268l0%202M150%20264l-0%202M332%20179l-1%202M329%20306l-1%201M39%20115l-2%201M331%20251l1%201M311%20106l2%201M217%20275l-2%200M286%20195l-0%202%27%20stroke%3D%27rgba%2810%2C4%2C2%2C0.14%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M2%2043l-1%202M256%20334l2%201M109%2064l-1%202M69%2050l2%200M154%20251l-2%200M128%20159l1%201M355%2034l1%202M338%20314l1%202M259%20306l-2%201M108%2072l-2%201M361%20147l2%200M285%2076l-1%202M251%20297l-2%201M360%20197l1%202M92%20199l2%200M41%20230l-1%202M151%20214l-1%202M151%20230l1%202M44%20177l-2%201M7%20272l0%202M32%20223l2%201M169%20300l1%202M69%2082l2%200M280%20299l-0%202M297%20138l-1%202M300%20323l0%202M77%20180l1%202M311%20212l1%202M214%20248l1%202M356%20331l-2%200M310%20314l-2%201M73%20165l2%201M216%20323l-1%201M54%20373l-1%202M7%20219l2%201M4%20166l-2%201M97%20189l-1%202M227%20190l-2%200M74%2017l2%201M283%2081l2%200M56%20217l-2%200M162%2048l-1%202M92%20186l-0%202M180%20191l0%202M325%207l2%200M257%20208l2%201M252%2093l-2%200M239%2071l2%201M351%20284l-2%201M137%20274l0%202M44%20277l-2%201M240%2019l2%200M252%20268l-0%202M122%2033l1%202M37%2090l2%201M304%20250l-1%202M189%2068l-2%201M23%20248l-2%200M335%20365l2%201M347%20180l-1%202M128%20302l0%202M221%20372l-1%202M166%20184l-1%201M203%20357l-2%201%27%20stroke%3D%27rgba%2810%2C4%2C2%2C0.24%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M157%20329l-5%2023M325%2066l19%200M102%20274l31%200M352%201l-8%2012M291%20275l9%201M101%20169l10%20-1M184%20195l23%20-6M123%2014l31%202M161%2073l9%201M241%2019l29%203M68%20-4l27%20-14M95%20273l14%2018M343%20146l8%20-2M44%20169l-2%2026M253%20-0l14%20-5M120%209l16%201M-9%20117l-8%205M295%20305l24%20-2M209%20291l-6%2030M284%2029l34%204M312%20348l-11%2026M-12%20317l-16%2015M-16%20312l-6%2031M371%20128l21%204M136%20117l27%205M27%2075l24%20-4M159%20315l9%20-3M305%20245l-9%206M116%20216l-10%2015%27%20stroke%3D%27rgba%2812%2C4%2C2%2C0.1%29%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M173%20328l0%2015M156%2020l8%20-2M344%20115l-4%2035M158%20360l-9%205M39%20165l29%209M-13%2040l21%201M207%20-2l28%203M219%20198l11%201M122%20369l35%20-1M143%2074l17%2020M377%20348l26%201M-16%2090l1%2017M195%20-13l21%205M198%20199l29%203M14%20104l21%20-0M41%20365l-1%209M259%20191l-6%207M220%2044l15%202M48%20148l36%20-2M105%20160l28%209M249%20269l-19%2022M276%20363l11%20-2%27%20stroke%3D%27rgba%2812%2C4%2C2%2C0.1%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M104%20327l29%204M-5%20378l29%20-1M-16%20183l12%20-2M303%20356l31%20-10M111%20137l15%202M349%20164l30%20-1M251%20115l36%20-0M15%20227l32%20-2M318%20305l26%20-2M224%20165l9%20-2M286%20173l30%201M365%20323l9%20-3M117%2084l-1%2015M202%2090l-2%2034M99%20347l35%203M50%20143l-20%208M73%2052l-4%2027M330%20364l18%201M73%20322l33%200M48%20117l29%202M-15%20122l-7%2021M86%20166l10%20-0M62%20213l8%2020M73%2042l19%20-6M147%20254l22%204M-5%20-14l23%20-5M-7%2047l17%202M56%2055l11%20-1M92%20361l-1%2018M101%2048l8%206M268%20234l12%20-0M111%20365l10%20-1%27%20stroke%3D%27rgba%2812%2C4%2C2%2C0.16%29%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M131%20324l-12%2031M143%20196l27%20-1M146%20112l29%200M137%201l-4%2027M23%20346l14%201M92%20107l0%2023M323%20153l-3%2025M278%2010l8%20-0M33%20342l20%202M297%20-14l25%20-4M12%20300l29%20-10M167%20376l15%201M279%2045l9%20-1M10%20344l-1%2028M163%205l-0%2024%27%20stroke%3D%27rgba%2812%2C4%2C2%2C0.16%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M41%20300l31%2012M293%2088l10%20-6M107%20370l9%2011M110%20340l12%20-1M250%207l34%20-5M373%20305l24%205M16%2078l0%2022M347%20240l21%20-2M277%20334l12%201M163%20172l12%20-3M31%20131l9%202M71%20206l11%203M69%20-15l20%20-0M216%2033l8%2011M153%2063l10%202M57%20123l29%20-2M187%20243l11%2020M44%2024l9%201M285%20221l3%2015M79%20232l17%20-2M122%20315l-0%2017M240%20204l-3%2034M259%20192l19%200M247%20272l18%2031M337%20131l26%2014M57%2057l32%204M257%20-2l2%2017M279%2010l18%203M224%2022l0%2032M128%20160l2%2018M288%2071l16%202M126%20265l8%20-1%27%20stroke%3D%27rgba%2812%2C4%2C2%2C0.22%29%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M38%2076l-0%2016M181%20310l35%20-2M328%20262l0%2017M119%20143l-4%2021M309%2031l-4%2016M348%20274l1%2023M322%20279l1%2016M250%20-1l19%201M333%20300l1%2019M14%20287l26%20-0M120%20272l1%2010M265%20305l-4%2011M196%20170l4%2035M50%20235l-2%2024M7%20205l34%204M314%2019l-20%2014M286%2087l26%202M65%20365l4%2027M185%20232l2%2013%27%20stroke%3D%27rgba%2812%2C4%2C2%2C0.22%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M238%20-16l16%20-1M149%20196l29%2020M226%2026l-2%209M328%20337l10%20-0M158%20335l34%20-1M245%20241l27%203M192%2054l-4%2011M378%20200l11%2015M116%20248l9%202M1%20306l-21%2021M260%20161l20%203M360%2013l36%20-2M65%20304l4%209M275%20219l14%208M137%2028l8%2019M118%2032l7%2035M232%2040l19%2021M43%20374l2%2028M265%20267l16%207M290%20300l16%20-0M109%20245l34%20-4M41%20169l35%201M194%20376l2%2017M179%20335l29%20-2M266%20112l-1%2027M-5%20111l25%204M261%20248l-25%205M20%2069l16%200M291%20270l18%2027M234%20195l19%201M1%20216l-4%2026M375%20178l4%2018M78%20351l2%208M148%2087l-21%2029M221%20268l27%206M97%20107l0%2018M191%2068l12%2022M19%20122l10%20-0M146%20180l19%201M231%20306l-2%2035%27%20stroke%3D%27rgba%28255%2C240%2C214%2C0.1%29%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M168%20240l33%20-12M336%20192l2%2025M262%20201l1%2010M329%20276l14%2015M74%20135l-1%208M143%20307l32%20-8M291%209l7%2034M223%2045l23%20-0M266%2070l-1%2013%27%20stroke%3D%27rgba%28255%2C240%2C214%2C0.1%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M335%20175l24%20-5M169%20108l-8%2020M360%20158l10%20-3M322%20213l17%20-1M58%20375l0%2011M241%20214l19%204M222%20236l-2%209M9%2092l-2%2011M112%20277l26%209M286%2061l32%20-3M74%20256l9%20-0M380%20193l-4%2023M-11%2050l-9%2022M274%20233l11%20-2M271%2031l27%20-0M171%2090l22%2026M333%20-10l4%2034M128%20-9l-12%2033M54%202l26%202M234%20299l15%202M361%20347l29%20-3M103%20319l-8%2021M109%20208l23%203M165%203l21%20-3M299%20379l-1%2013M122%2094l6%2021M334%20365l19%200M13%20289l8%2028M94%2088l18%20-2M20%20131l35%201M2%20265l23%20-5M187%20116l15%202%27%20stroke%3D%27rgba%28255%2C240%2C214%2C0.15%29%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M276%20302l-0%2028M216%20167l-22%2024M316%20-18l25%20-5M14%20182l23%20-1M172%20-2l-1%2030M76%20175l21%205M82%20323l21%20-2M293%2080l-3%2033M352%2063l17%20-1M7%20206l8%200M105%2068l25%202M272%2049l29%20-5M5%20269l34%207M237%20177l4%2022M58%20375l26%20-0M280%20287l23%2021M145%20-7l-0%2023%27%20stroke%3D%27rgba%28255%2C240%2C214%2C0.15%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M7%2030l13%202M99%20379l-1%209M36%20118l17%20-3M170%20168l35%20-4M179%20243l21%20-2M65%20175l-24%2024M358%2039l7%2025M175%20338l21%20-5M79%20177l-0%2022M15%20372l23%204M194%20118l-4%2032M-4%2039l26%20-0M291%20216l-23%203M88%20174l16%20-3M347%2079l1%2018M164%20173l-23%2021M19%20299l2%2015M220%20108l11%20-2M-3%20245l35%20-1M183%20160l-0%2012M30%20253l11%203M341%20362l13%202M305%20231l-0%2013M63%2057l12%20-1M296%201l12%202M48%20164l25%202M178%20233l19%20-2M218%20177l12%2027M60%20281l-33%204M146%20235l1%2010M217%20264l1%2020M296%20297l-19%2028M288%20262l-6%2017M290%2086l12%207M104%20124l-30%209M307%20156l17%209%27%20stroke%3D%27rgba%28255%2C240%2C214%2C0.2%29%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M54%2020l31%20-3M327%20190l16%202M74%20322l20%20-1M238%20121l18%202M309%20306l-17%206M344%20173l-0%2020M37%20347l2%2023M220%20175l4%2032M-16%20232l-2%2034M257%20195l19%201M356%20117l17%200M23%2096l12%201M14%2010l-10%203M292%20114l20%20-0%27%20stroke%3D%27rgba%28255%2C240%2C214%2C0.2%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M371%20240l-8%206M302%20143l20%20-2M99%20326l27%202M245%20190l8%201M137%20327l29%20-5M153%20229l11%203M271%20237l34%201M321%2072l16%203M80%20172l14%2013M290%20131l19%20-2M51%2029l24%20-1M193%20103l-9%2034M-4%2066l14%20-3M3%20370l8%201M111%20377l22%20-0M362%20169l10%2012M356%2097l-2%209M275%2041l18%20-5M40%20224l16%201M-2%20134l-1%2012M12%2097l31%20-0M361%2016l-8%209M-14%20241l15%20-3M124%2064l2%2012M236%20358l14%201M366%2026l-1%2015M4%20360l29%20-2M75%20175l-3%2022M93%20134l-8%2035M140%20201l10%20-2M180%20187l13%200M44%2079l30%20-0%27%20stroke%3D%27rgba%28255%2C240%2C214%2C0.26%29%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M203%2097l-8%2021M-6%2084l12%200M371%2052l8%201M236%20183l13%20-3M188%2026l28%205M282%20167l11%202M172%20354l33%203M203%20240l-5%2015M183%20174l-15%2012M230%202l-4%2030M268%2065l-9%2022%27%20stroke%3D%27rgba%28255%2C240%2C214%2C0.26%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M212%20186l-1%202M19%20270l-1%202M102%20376l2%200M151%20147l-0%202M3%20158l-2%200M273%20247l0%202M199%20204l-0%202M379%2096l2%201M140%20265l0%202M274%20204l0%202M377%2055l1%202M247%2061l2%200M267%20109l1%202M132%2065l2%201M133%2039l1%202M221%20303l1%202M369%20373l-2%201M46%20377l1%202M95%20308l0%202M198%2029l-2%200M358%20379l-2%200M61%20226l-2%200M172%20292l2%201M251%20380l-1%202M9%20306l1%202M156%20243l-1%202M72%20130l1%202M199%2051l2%201M336%2025l-2%201M61%20269l-1%202M147%20296l2%201M374%20331l1%202M120%20247l-1%202M167%20302l2%201M295%20323l-1%202M368%2063l2%201M128%2016l-1%202M176%2080l2%201M320%2075l1%202M57%2022l-0%202M272%20126l-2%200M289%20326l1%201M56%20153l-2%201M295%20165l1%202M193%20297l2%201M57%20250l2%201M109%20314l1%202M23%20320l-1%202%27%20stroke%3D%27rgba%28255%2C242%2C218%2C0.16%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M321%2017l1%202M282%2081l1%202M175%20270l-1%202M88%2098l1%202M282%20154l-2%200M208%20293l-2%201M55%20106l2%201M43%20226l-2%201M111%20122l-1%201M166%2069l0%202M258%20328l-2%201M240%20145l-1%202M59%2055l-2%201M332%20268l-1%202M77%2076l2%201M57%20369l-2%200M372%20108l-1%202M77%20270l-2%201M268%20110l1%202M54%20289l2%201M155%20290l2%201M182%20161l1%202M106%2090l2%200M130%20134l2%200M45%20300l-2%201M62%20103l-1%202M195%2016l-2%200M217%20153l1%202M90%20325l-1%202M84%20379l1%202M49%20170l-1%202M117%20243l1%202M86%20299l-2%201M289%20358l1%202M80%20260l2%201M123%20237l2%201M312%2032l-2%201M327%20226l-2%200M328%20302l-0%202M131%20251l-1%202M21%20289l-0%202M274%2020l-0%202M279%20366l-1%202M221%20176l-1%201M301%2046l1%202M177%20349l1%201M271%20297l-2%200M25%20148l2%201M282%20121l-2%201M337%20325l-2%201M52%208l-2%201M126%2054l-2%200M249%20241l0%202M300%20260l-2%201M6%20313l-1%202M189%20251l-1%202M143%20188l2%201M338%2031l1%202M135%20299l-0%202M16%20166l-2%201M75%20219l-2%200M74%20184l-2%201M243%20276l-1%201M134%20257l-1%202M229%20298l1%202M147%20193l2%200M244%206l-2%201M92%20122l2%200M117%20123l2%201M347%2027l-2%201%27%20stroke%3D%27rgba%28255%2C242%2C218%2C0.26%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M129%2050l1%2034M332%2052l40%205M116%20164l-6%2039M152%2044l57%20-10M347%2084l56%20-11M341%2065l44%202M-11%20303l-7%2033M329%20112l1%2042M224%203l57%209M112%20294l41%20-2M116%20154l52%209M351%20362l36%209M109%20142l37%2011M42%20272l28%2047M101%20234l41%2023%27%20stroke%3D%27rgba%28255%2C244%2C220%2C0.16%29%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M175%205l45%20-3M329%20121l6%2051M171%20154l34%2011M342%202l39%2023M35%20269l1%2034M257%20306l35%20-1M114%20214l49%204M223%20276l55%202M157%2061l38%205M270%2040l7%2034M106%20325l34%20-8M298%20342l33%20-11M114%20297l46%20-5M2%208l8%2056M291%20160l1%2040M373%20245l45%20-8M7%20196l51%20-8M241%20194l53%20-5M41%2073l-7%2055M55%20234l5%2041M151%20221l2%2037M230%20364l53%20-15M59%2014l53%20-6M71%20169l39%20-8M277%2096l40%20-18%27%20stroke%3D%27rgba%28255%2C244%2C220%2C0.22%29%27%20stroke-width%3D%271.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.card{background-image:var(--fiberlines),var(--grain),var(--goldpat),radial-gradient(125% 72% at 20% -4%,rgba(255,220,165,.40),transparent 58%),radial-gradient(120% 95% at 50% 42%,transparent 50%,rgba(0,0,0,.58) 100%),radial-gradient(46% 34% at 24% 18%,rgba(255,226,178,.20),transparent 70%),radial-gradient(52% 40% at 82% 86%,rgba(0,0,0,.30),transparent 72%),repeating-linear-gradient(93deg,rgba(255,240,210,.075) 0 1px,transparent 1px 4px),repeating-linear-gradient(2deg,rgba(0,0,0,.11) 0 1px,transparent 1px 5px),linear-gradient(158deg,#a02c32,#6e1620 46%,#4d0e17 78%,#380a10);
+ background-size:380px 380px,118px 118px,52px 52px,auto,auto,auto,auto,auto,auto,auto;
+ background-blend-mode:normal,overlay,normal,normal,normal,normal,normal,normal,normal,normal;box-shadow:3px 4px 0 rgba(246,234,205,.95),6px 8px 0 rgba(219,197,155,.75),9px 13px 0 rgba(160,128,88,.5),18px 30px 44px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,240,205,.55),inset 0 -3px 0 rgba(0,0,0,.6),inset 2px 0 0 rgba(255,240,205,.22),inset -3px 0 0 rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(217,168,63,.92),inset 0 0 0 5px rgba(0,0,0,.28),inset 0 0 0 6px rgba(217,168,63,.45),inset 0 -34px 44px rgba(0,0,0,.42)}
+.card:nth-child(even){background-image:var(--fiberlines),var(--grain),var(--goldpat),radial-gradient(125% 72% at 20% -4%,rgba(205,228,255,.32),transparent 58%),radial-gradient(120% 95% at 50% 42%,transparent 50%,rgba(0,0,0,.58) 100%),radial-gradient(46% 34% at 24% 18%,rgba(255,226,178,.20),transparent 70%),radial-gradient(52% 40% at 82% 86%,rgba(0,0,0,.30),transparent 72%),repeating-linear-gradient(93deg,rgba(255,240,210,.075) 0 1px,transparent 1px 4px),repeating-linear-gradient(2deg,rgba(0,0,0,.11) 0 1px,transparent 1px 5px),linear-gradient(158deg,#2a4176,#182c56 46%,#10203f 78%,#0a1730);
+ background-size:380px 380px,118px 118px,52px 52px,auto,auto,auto,auto,auto,auto,auto;
+ background-blend-mode:normal,overlay,normal,normal,normal,normal,normal,normal,normal,normal;box-shadow:3px 4px 0 rgba(246,234,205,.95),6px 8px 0 rgba(219,197,155,.75),9px 13px 0 rgba(160,128,88,.5),18px 30px 44px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,240,205,.55),inset 0 -3px 0 rgba(0,0,0,.6),inset 2px 0 0 rgba(255,240,205,.22),inset -3px 0 0 rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(217,168,63,.92),inset 0 0 0 5px rgba(0,0,0,.28),inset 0 0 0 6px rgba(217,168,63,.45),inset 0 -34px 44px rgba(0,0,0,.42)}
+.card[data-city="mongolia"],.cards.fan .card:nth-child(8){background-image:var(--fiberlines),var(--grain),var(--goldpat),radial-gradient(125% 72% at 20% -4%,rgba(255,220,165,.40),transparent 58%),radial-gradient(120% 95% at 50% 42%,transparent 50%,rgba(0,0,0,.58) 100%),radial-gradient(46% 34% at 24% 18%,rgba(255,226,178,.20),transparent 70%),radial-gradient(52% 40% at 82% 86%,rgba(0,0,0,.30),transparent 72%),repeating-linear-gradient(93deg,rgba(255,240,210,.075) 0 1px,transparent 1px 4px),repeating-linear-gradient(2deg,rgba(0,0,0,.11) 0 1px,transparent 1px 5px),linear-gradient(158deg,#8c3626,#662014 44%,#48160c 78%,#340e06);
+ background-size:250px 250px,118px 118px,72px 72px,auto,auto,auto,auto,auto,auto,auto;
+ background-blend-mode:normal,overlay,normal,normal,normal,normal,normal,normal,normal,normal;box-shadow:3px 4px 0 rgba(246,234,205,.95),6px 8px 0 rgba(219,197,155,.75),9px 13px 0 rgba(160,128,88,.5),18px 30px 44px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,240,205,.55),inset 0 -3px 0 rgba(0,0,0,.6),inset 2px 0 0 rgba(255,240,205,.22),inset -3px 0 0 rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(217,168,63,.92),inset 0 0 0 5px rgba(0,0,0,.28),inset 0 0 0 6px rgba(217,168,63,.45),inset 0 -34px 44px rgba(0,0,0,.42)}
+.desk-card.left .dc-paper{background-image:var(--fiberlines),var(--grain),var(--goldpat),radial-gradient(125% 72% at 20% -4%,rgba(255,220,165,.40),transparent 58%),radial-gradient(120% 95% at 50% 42%,transparent 50%,rgba(0,0,0,.58) 100%),radial-gradient(46% 34% at 24% 18%,rgba(255,226,178,.20),transparent 70%),radial-gradient(52% 40% at 82% 86%,rgba(0,0,0,.30),transparent 72%),repeating-linear-gradient(93deg,rgba(255,240,210,.075) 0 1px,transparent 1px 4px),repeating-linear-gradient(2deg,rgba(0,0,0,.11) 0 1px,transparent 1px 5px),linear-gradient(158deg,#a02c32,#6e1620 48%,#430c14);
+ background-size:380px 380px,118px 118px,58px 58px,auto,auto,auto,auto,auto,auto,auto;
+ background-blend-mode:normal,overlay,normal,normal,normal,normal,normal,normal,normal,normal;box-shadow:3px 4px 0 rgba(246,234,205,.95),6px 8px 0 rgba(219,197,155,.75),9px 13px 0 rgba(160,128,88,.5),18px 30px 44px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,240,205,.55),inset 0 -3px 0 rgba(0,0,0,.6),inset 2px 0 0 rgba(255,240,205,.22),inset -3px 0 0 rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(217,168,63,.92),inset 0 0 0 5px rgba(0,0,0,.28),inset 0 0 0 6px rgba(217,168,63,.45),inset 0 -34px 44px rgba(0,0,0,.42)}
+.desk-card.right .dc-paper{background-image:var(--fiberlines),var(--grain),var(--goldpat),radial-gradient(125% 72% at 20% -4%,rgba(205,228,255,.32),transparent 58%),radial-gradient(120% 95% at 50% 42%,transparent 50%,rgba(0,0,0,.58) 100%),radial-gradient(46% 34% at 24% 18%,rgba(255,226,178,.20),transparent 70%),radial-gradient(52% 40% at 82% 86%,rgba(0,0,0,.30),transparent 72%),repeating-linear-gradient(93deg,rgba(255,240,210,.075) 0 1px,transparent 1px 4px),repeating-linear-gradient(2deg,rgba(0,0,0,.11) 0 1px,transparent 1px 5px),linear-gradient(158deg,#2a4176,#182c56 48%,#0d1c3a);
+ background-size:380px 380px,118px 118px,58px 58px,auto,auto,auto,auto,auto,auto,auto;
+ background-blend-mode:normal,overlay,normal,normal,normal,normal,normal,normal,normal,normal;box-shadow:3px 4px 0 rgba(246,234,205,.95),6px 8px 0 rgba(219,197,155,.75),9px 13px 0 rgba(160,128,88,.5),18px 30px 44px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,240,205,.55),inset 0 -3px 0 rgba(0,0,0,.6),inset 2px 0 0 rgba(255,240,205,.22),inset -3px 0 0 rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(217,168,63,.92),inset 0 0 0 5px rgba(0,0,0,.28),inset 0 0 0 6px rgba(217,168,63,.45),inset 0 -34px 44px rgba(0,0,0,.42)}
+.envelope{background-image:var(--fiberlines),var(--grain),var(--goldpat),radial-gradient(125% 72% at 20% -4%,rgba(255,220,165,.40),transparent 58%),radial-gradient(120% 95% at 50% 42%,transparent 50%,rgba(0,0,0,.58) 100%),radial-gradient(46% 34% at 24% 18%,rgba(255,226,178,.20),transparent 70%),radial-gradient(52% 40% at 82% 86%,rgba(0,0,0,.30),transparent 72%),repeating-linear-gradient(93deg,rgba(255,240,210,.075) 0 1px,transparent 1px 4px),repeating-linear-gradient(2deg,rgba(0,0,0,.11) 0 1px,transparent 1px 5px),linear-gradient(160deg,#256047,#17452f 52%,#0f3322 82%,#08241a);
+ background-size:380px 380px,118px 118px,76px 76px,auto,auto,auto,auto,auto,auto,auto;
+ background-blend-mode:normal,overlay,normal,normal,normal,normal,normal,normal,normal,normal;
+ box-shadow:3px 4px 0 rgba(222,203,165,.6),6px 8px 0 rgba(150,124,84,.4),
+  30px 48px 70px rgba(0,0,0,.76),12px 18px 30px rgba(0,0,0,.58),
+  inset 0 2px 0 rgba(255,240,205,.5),inset 0 -3px 0 rgba(0,0,0,.62),
+  inset 2px 0 0 rgba(255,240,205,.2),inset -3px 0 0 rgba(0,0,0,.54),
+  inset 0 -38px 48px rgba(0,0,0,.44),inset 0 0 0 1px rgba(217,168,63,.45)}
+/* fiber over the folded front panels + flap, offset so layers don't align */
+.envelope:after{opacity:.55;mix-blend-mode:normal;
+ background-image:var(--fiberlines),var(--grain);
+ background-size:380px 380px,118px 118px;background-position:137px 89px,41px 63px}
+.env-art polygon:nth-of-type(1){fill:#21573f}
+.env-art polygon:nth-of-type(2){fill:#17452f}
+.env-art polygon:nth-of-type(3){fill:#1a4a33}
+.env-flap:after{opacity:.62;mix-blend-mode:normal;
+ background-image:var(--fiberlines),var(--grain),
+  radial-gradient(110% 90% at 24% 0%,rgba(255,222,170,.3),transparent 55%),
+  linear-gradient(168deg,transparent 52%,rgba(0,0,0,.42) 96%);
+ background-size:380px 380px,118px 118px,auto,auto;background-position:73px 31px,0 0,0 0,0 0}
+/* printed picture under the same paper surface */
+.card-art:before,.dc-art:before{opacity:.5;mix-blend-mode:normal;
+ background-image:var(--fiberlines),var(--grain);
+ background-size:380px 380px,118px 118px;background-position:59px 113px,0 0}
+/* cream sheets: dark fibers multiply into the sheet, sepia mottling */
+.panel,.bless,.env-letter,.pc-back{
+ background-image:var(--fiberlines),var(--grain),
+  radial-gradient(340px 200px at 12% 6%,rgba(214,178,116,.34),transparent 62%),
+  radial-gradient(420px 260px at 92% 88%,rgba(196,152,92,.3),transparent 64%),
+  radial-gradient(46% 34% at 78% 14%,rgba(190,150,92,.22),transparent 70%),
+  repeating-linear-gradient(93deg,rgba(176,144,96,.09) 0 1px,transparent 1px 4px),
+  linear-gradient(168deg,#fdf6e2,#f6ecd2 58%,#eedcb6);
+ background-size:380px 380px,118px 118px,auto,auto,auto,auto,auto;
+ background-blend-mode:multiply,overlay,normal,normal,normal,normal,normal}
+.env-letter{box-shadow:inset 0 0 0 1.5px rgba(166,58,40,.55),inset 0 0 0 5px rgba(255,252,244,.55),
+  inset 0 0 0 6px rgba(166,58,40,.32),inset 0 -22px 28px rgba(146,104,52,.34),
+  inset 0 2px 0 rgba(255,255,250,.8),2px 3px 0 rgba(230,212,175,.8),0 -12px 24px rgba(0,0,0,.46)}
+.pc-front{background-image:var(--fiberlines),var(--grain),var(--goldpat),radial-gradient(125% 72% at 20% -4%,rgba(255,220,165,.40),transparent 58%),radial-gradient(120% 95% at 50% 42%,transparent 50%,rgba(0,0,0,.58) 100%),radial-gradient(46% 34% at 24% 18%,rgba(255,226,178,.20),transparent 70%),radial-gradient(52% 40% at 82% 86%,rgba(0,0,0,.30),transparent 72%),repeating-linear-gradient(93deg,rgba(255,240,210,.075) 0 1px,transparent 1px 4px),repeating-linear-gradient(2deg,rgba(0,0,0,.11) 0 1px,transparent 1px 5px),linear-gradient(162deg,#a82f33,#771822 52%,#4d0e17);
+ background-size:380px 380px,118px 118px,52px 52px,auto,auto,auto,auto,auto,auto,auto;
+ background-blend-mode:normal,overlay,normal,normal,normal,normal,normal,normal,normal,normal;color:#ffe9bb}
+.pc-face{box-shadow:inset 0 2px 0 rgba(255,240,205,.6),inset 0 -3px 0 rgba(0,0,0,.55),
+  inset 0 0 0 1.5px rgba(233,188,85,.9),inset 0 0 0 5px rgba(0,0,0,.26),
+  inset 0 0 0 6px rgba(233,188,85,.45),inset 0 -30px 38px rgba(0,0,0,.38)}
+.preview{box-shadow:3px 4px 0 rgba(246,234,205,.92),6px 8px 0 rgba(219,197,155,.68),
+ 9px 13px 0 rgba(160,128,88,.45),28px 46px 66px rgba(0,0,0,.68),
+ 0 0 0 1.5px rgba(217,168,63,.75),inset 0 0 0 1px rgba(255,248,230,.5)}
 @media(prefers-reduced-motion:reduce){
  .pull-card,.recv-env .envelope,.env-letter{transition:none}
 }
@@ -2261,26 +2327,26 @@ function paperGrain(c,x,y,w,h,seed,amt,atop){
  var r=rng(seed||7);amt=amt||1;
  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
  if(atop)c.globalCompositeOperation="source-atop";
- var n=Math.round(w*h/650*amt);
+ var n=Math.round(w*h/400*amt);
  for(var i=0;i<n;i++){
-  c.globalAlpha=.04+r()*.09;
+  c.globalAlpha=.09+r()*.17;
   c.fillStyle=r()<.5?"#fff4dc":"#140a04";
-  c.fillRect(x+r()*w,y+r()*h,1+r()*1.8,1+r()*1.4);
+  c.fillRect(x+r()*w,y+r()*h,1+r()*2.6,1+r()*2);
  }
- var nf=Math.round(w*h/5200*amt);c.lineCap="round";
+ var nf=Math.round(w*h/3000*amt);c.lineCap="round";
  for(var j=0;j<nf;j++){
-  var fx=x+r()*w,fy=y+r()*h,len=6+r()*17,ang=(r()-.5)*.65+(r()<.18?Math.PI/2:0);
-  c.globalAlpha=.05+r()*.08;c.lineWidth=.8+r()*.9;
+  var fx=x+r()*w,fy=y+r()*h,len=9+r()*24,ang=(r()-.5)*.65+(r()<.18?Math.PI/2:0);
+  c.globalAlpha=.11+r()*.17;c.lineWidth=1+r()*1.3;
   c.strokeStyle=r()<.55?"#fff0d2":"#180c04";
   c.beginPath();c.moveTo(fx,fy);c.lineTo(fx+Math.cos(ang)*len,fy+Math.sin(ang)*len);c.stroke();
  }
  c.globalAlpha=1;
  var lg=c.createLinearGradient(x,y,x+w*.7,y+h);
- lg.addColorStop(0,"rgba(255,222,170,.13)");lg.addColorStop(.45,"rgba(255,222,170,0)");
- lg.addColorStop(1,"rgba(0,0,0,.2)");
+ lg.addColorStop(0,"rgba(255,222,170,.22)");lg.addColorStop(.45,"rgba(255,222,170,0)");
+ lg.addColorStop(1,"rgba(0,0,0,.3)");
  c.fillStyle=lg;c.fillRect(x,y,w,h);
  var vg=c.createRadialGradient(x+w/2,y+h*.44,Math.min(w,h)*.34,x+w/2,y+h/2,Math.max(w,h)*.78);
- vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(10,4,2,.26)");
+ vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(10,4,2,.36)");
  c.fillStyle=vg;c.fillRect(x,y,w,h);
  c.restore();c.globalAlpha=1;
 }
@@ -3962,27 +4028,29 @@ function invitePosterCanvas(link){
  c.textAlign="left";
  c.fillStyle="#f2cf7e";
  c.font="88px 'Ma Shan Zheng','Noto Serif SC','Songti SC',serif";
- c.fillText("元旦贺卡·"+state.city.name,72,880);
+ c.fillText("元旦贺卡·"+state.city.name,72,880,936);
  c.fillStyle="#ffe9c9";
  c.font="54px 'Ma Shan Zheng','Noto Serif SC','Songti SC',serif";
- c.fillText("致 "+to,76,962);
+ c.fillText("致 "+to,76,962,636);
  c.fillStyle="rgba(247,231,195,.92)";
  c.font="36px 'Noto Serif SC','Songti SC',serif";
- c.fillText("给你寄了一封信，",76,1046);
- c.fillText("扫码就能亲手拆开：",76,1102);
- c.fillText("撕封条 · 敲火漆 · 放烟花",76,1158);
+ c.fillText("给你寄了一封信，",76,1046,636);
+ c.fillText("扫码就能亲手拆开：",76,1102,636);
+ c.fillText("撕封条 · 敲火漆 · 放烟花",76,1158,636);
  c.fillStyle="rgba(233,196,106,.9)";
  c.font="38px 'Long Cang','Ma Shan Zheng',serif";
- c.fillText("— "+from+" · 2027",76,1328);
+ c.fillText("— "+from+" · 2027",76,1328,636);
  c.fillStyle="rgba(184,134,11,.85)";
  c.font="34px 'Zhi Mang Xing','Ma Shan Zheng',cursive";
  c.fillText("ZYC",76,1388);
- /* QR to the exclusive card link (right, white quiet zone for scanning) */
- var qrSize=352,qrX=W-72-qrSize-24,qrY=900;
+ /* QR to the exclusive card link: small, bottom-right corner clear of every
+    text line (text is capped at x=712, QR box starts at x=760), with a
+    22px white quiet zone so it still scans from the saved poster */
+ var qrSize=212,qrPad=22,qrX=W-64-qrPad-qrSize,qrY=1068;
  c.fillStyle="#fffaf0";
- c.beginPath();c.roundRect(qrX-24,qrY-24,qrSize+48,qrSize+48,16);c.fill();
+ c.beginPath();c.roundRect(qrX-qrPad,qrY-qrPad,qrSize+qrPad*2,qrSize+qrPad*2,14);c.fill();
  c.strokeStyle="rgba(217,168,63,.9)";c.lineWidth=2.5;
- c.beginPath();c.roundRect(qrX-24,qrY-24,qrSize+48,qrSize+48,16);c.stroke();
+ c.beginPath();c.roundRect(qrX-qrPad,qrY-qrPad,qrSize+qrPad*2,qrSize+qrPad*2,14);c.stroke();
  var drawn=false;
  try{
   var holder=document.createElement("div");
@@ -3996,13 +4064,14 @@ function invitePosterCanvas(link){
  }catch(e){}
  if(!drawn){
   c.fillStyle="#7d1622";c.textAlign="center";
-  c.font="34px 'Noto Serif SC',serif";
-  c.fillText("二维码没生成",qrX+qrSize/2,qrY+qrSize/2-10);
-  c.fillText("请复制专属链接发送",qrX+qrSize/2,qrY+qrSize/2+44);
+  c.font="27px 'Noto Serif SC',serif";
+  c.fillText("二维码没生成",qrX+qrSize/2,qrY+qrSize/2-16);
+  c.fillText("请复制链接",qrX+qrSize/2,qrY+qrSize/2+28);
+  c.fillText("发送给对方",qrX+qrSize/2,qrY+qrSize/2+66);
  }
  c.fillStyle="#ffe9c9";c.textAlign="center";
- c.font="700 34px 'Noto Serif SC','Songti SC',serif";
- c.fillText("扫码拆信",qrX+qrSize/2,qrY+qrSize+92);
+ c.font="700 32px 'Noto Serif SC','Songti SC',serif";
+ c.fillText("扫码拆信",qrX+qrSize/2,qrY+qrSize+68);
  return cv;
 }
 function dlInvite(btn){
@@ -4056,25 +4125,35 @@ var $=function(id){return document.getElementById(id)};
    paper gesture. Fireworks stay completely silent. */
 var actx=null,master=null,muted=false;
 function ensureAudio(){
- if(actx){if(actx.state==="suspended")actx.resume();return}
+ /* iOS / WeChat: the context must be created AND resumed inside a user
+    gesture, and can drop back to "suspended"/"interrupted" (calls, tab
+    switches) — so re-resume on every gesture, and play a silent buffer
+    to fully unlock the output route. */
+ if(actx){if(actx.state!=="running")actx.resume();return}
  try{actx=new (window.AudioContext||window.webkitAudioContext)();
   var comp=actx.createDynamicsCompressor();
-  comp.threshold.value=-26;comp.knee.value=24;comp.ratio.value=6;
+  comp.threshold.value=-14;comp.knee.value=18;comp.ratio.value=3;
   comp.attack.value=.004;comp.release.value=.18;
-  var lp=actx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=7200;lp.Q.value=.4;
-  master=actx.createGain();master.gain.value=.34;
-  master.connect(lp);lp.connect(comp);comp.connect(actx.destination)}catch(e){}
+  var lp=actx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=7600;lp.Q.value=.4;
+  master=actx.createGain();master.gain.value=1;
+  master.connect(lp);lp.connect(comp);comp.connect(actx.destination);
+  var unlock=actx.createBufferSource();
+  unlock.buffer=actx.createBuffer(1,1,actx.sampleRate);
+  unlock.connect(actx.destination);unlock.start(0);
+  if(actx.state!=="running")actx.resume()}catch(e){}
 }
 /* pinkish noise: white noise through a one-pole lowpass, far softer than raw white */
 function noiseBuf(){var b=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate);
  var d=b.getChannelData(0),last=0;
  for(var i=0;i<d.length;i++){var w=Math.random()*2-1;
-  last=(last+.035*w)/1.035;d[i]=last*3.2}
+  last=(last+.035*w)/1.035;d[i]=last*4.2}
  return b}
 var NB=null;
 /* one paper-friction gesture: gentle attack, swept bandpass, soft decay */
+window.__sfxCount=0;
+window.__sfxState=function(){return actx?actx.state:"none"};
 function paperNoise(dur,freq,vol,sweepTo,attack,delay,q){
- if(!actx||muted)return;if(!NB)NB=noiseBuf();
+ if(!actx||muted)return;if(!NB)NB=noiseBuf();window.__sfxCount++;
  var t0=actx.currentTime+(delay||0);
  var src=actx.createBufferSource();src.buffer=NB;src.loop=true;
  src.playbackRate.value=.92+Math.random()*.16;
@@ -4102,47 +4181,49 @@ function tone(freq,dur,vol,delay){
  g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
  o.connect(g);g.connect(master);o.start(t0);o.stop(t0+dur+.05)}
 window.__sfx=function(kind){
- if(muted||!actx)return;
+ if(muted)return;
+ ensureAudio(); /* unlock inside the tap itself, even if pointerdown was missed */
+ if(!actx)return;
  if(kind==="tear"){
   /* paper seal tearing: fibrous rip travelling across, then settling */
-  paperNoise(.62,2400,.085,820,.05,0,.7);
-  paperNoise(.5,1150,.05,460,.07,.06,.6);
-  crackle(9,.028,.42,3000);
+  paperNoise(.62,2400,.24,820,.05,0,.7);
+  paperNoise(.5,1150,.14,460,.07,.06,.6);
+  crackle(9,.075,.42,3000);
  }else if(kind==="flap"){
   /* envelope flap folding back: broad soft friction */
-  paperNoise(.78,640,.07,340,.14,0,.55);
-  paperNoise(.6,1650,.026,780,.12,.08,.6);
+  paperNoise(.78,640,.2,340,.14,0,.55);
+  paperNoise(.6,1650,.075,780,.12,.08,.6);
  }else if(kind==="wax"||kind==="crack"){
   /* wax seal giving way: dry crackle only, no thump */
-  crackle(7,.04,.2,2900);
-  paperNoise(.22,900,.028,520,.02,.05,.7);
+  crackle(7,.11,.2,2900);
+  paperNoise(.22,900,.08,520,.02,.05,.7);
  }else if(kind==="stamp"){
   /* pressing the wax stamp: muffled paper-and-wax press */
-  paperNoise(.3,300,.075,170,.012,0,.8);
-  paperNoise(.42,760,.03,420,.05,.04,.6);
+  paperNoise(.3,300,.21,170,.012,0,.8);
+  paperNoise(.42,760,.085,420,.05,.04,.6);
  }else if(kind==="slide"||kind==="pull"){
   /* the sheet sliding out of the envelope mouth */
-  paperNoise(1.05,820,.072,1500,.16,0,.58);
-  paperNoise(.9,2100,.024,1250,.2,.1,.6);
-  crackle(4,.012,.7,2600);
+  paperNoise(1.05,820,.21,1500,.16,0,.58);
+  paperNoise(.9,2100,.07,1250,.2,.1,.6);
+  crackle(4,.035,.7,2600);
  }else if(kind==="flip"){
   /* turning the stiff card over, then it settles */
-  paperNoise(.58,1050,.065,2350,.09,0,.6);
-  paperNoise(.4,520,.032,330,.06,.34,.65);
+  paperNoise(.58,1050,.19,2350,.09,0,.6);
+  paperNoise(.4,520,.09,330,.06,.34,.65);
  }else if(kind==="paper"){
-  paperNoise(.66,880,.055,470,.11,0,.58);
-  paperNoise(.5,1900,.02,980,.1,.06,.6);
+  paperNoise(.66,880,.16,470,.11,0,.58);
+  paperNoise(.5,1900,.06,980,.1,.06,.6);
  }else if(kind==="tick"){
   /* fingertip friction while dragging */
-  paperNoise(.16,1300+Math.random()*700,.02,900,.035,0,.65);
+  paperNoise(.16,1300+Math.random()*700,.055,900,.035,0,.65);
  }else if(kind==="pop"){
-  paperNoise(.14,760,.03,520,.015,0,.8);
+  paperNoise(.14,760,.085,520,.015,0,.8);
  }else if(kind==="launch"||kind==="boom"){
   /* fireworks are completely silent */
  }else if(kind==="snow"){
-  paperNoise(1.2,4600,.014,3000,.3,0,.5);
+  paperNoise(1.2,4600,.04,3000,.3,0,.5);
  }else if(kind==="chime"){
-  [880,1174.7,1568].forEach(function(f,i){tone(f,.85,.032,i*.12)});
+  [880,1174.7,1568].forEach(function(f,i){tone(f,.85,.075,i*.12)});
  }
 };
 /* mute toggle in book head */
@@ -4154,7 +4235,8 @@ if(head)head.insertBefore(muteBtn,$("closeBtn"));
 muteBtn.addEventListener("click",function(){ensureAudio();muted=!muted;
  muteBtn.textContent=muted?"✕":"♪";muteBtn.style.opacity=muted?.55:1;
  if(!muted)window.__sfx("chime")});
-document.addEventListener("pointerdown",ensureAudio,{once:false});
+["pointerdown","touchend","click"].forEach(function(ev){
+ document.addEventListener(ev,ensureAudio,{passive:true})});
 
 /* ---- staged hand-opening ----
    The 新年快乐 sheet lives inside the envelope, behind the folded front
